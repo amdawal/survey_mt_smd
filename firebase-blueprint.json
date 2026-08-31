@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "SurveyResponse": {
+      "title": "Survey Response",
+      "description": "Dokumen respon kuesioner manajemen talenta ASN Samarinda",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "submittedAt": { "type": "string" },
+        "unitKerja": { "type": "string" },
+        "nama": { "type": "string" },
+        "nip": { "type": "string" },
+        "jabatan": { "type": "string" },
+        "jenjangJabatan": { "type": "string" },
+        "answers": { "type": "object" },
+        "saranMasukan": { "type": "string" },
+        "totalScore": { "type": "number" },
+        "averageScore": { "type": "number" },
+        "understandingCategory": { "type": "string" }
+      },
+      "required": ["id", "submittedAt", "unitKerja", "totalScore", "averageScore", "understandingCategory"]
+    },
+    "MasterOPD": {
+      "title": "Master OPD",
+      "description": "Data master unit kerja / OPD Kota Samarinda",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "totalPNSApprox": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "category"]
+    }
+  },
+  "firestore": {
+    "/survey_responses/{responseId}": {
+      "schema": "SurveyResponse",
+      "description": "Data respon kuesioner talenta ASN"
+    },
+    "/master_opd/{opdId}": {
+      "schema": "MasterOPD",
+      "description": "Data master daftar perangkat daerah OPD Kota Samarinda"
+    }
+  }
+}

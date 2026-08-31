@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Koleksi respon survei talenta ASN Samarinda
+    match /survey_responses/{responseId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.unitKerja is string;
+      allow delete: if true;
+    }
+
+    // Koleksi Master Data OPD / Unit Kerja Kota Samarinda
+    match /master_opd/{opdId} {
+      allow read, write: if true;
+    }
+
+    // Konfigurasi aplikasi & master data settings
+    match /app_settings/{settingId} {
+      allow read, write: if true;
+    }
+  }
+}

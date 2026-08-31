@@ -1,0 +1,8 @@
+{
+  "name": "Survey Manajemen Talenta ASN Samarinda",
+  "description": "Aplikasi survey pemahaman ASN tentang Manajemen Talenta, dashboard analitik per unit kerja, dan integrasi Google Sheets untuk BKPSDM Pemerintah Kota Samarinda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
